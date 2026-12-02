@@ -18,8 +18,12 @@
   <meta name="twitter:image" content="https://portfolio-mobie-chow.vercel.app/og-image.jpg">
   <title>Wheel Power — Mobie Chow</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/site.css">
+  <script>try{if(!sessionStorage.getItem('mobie-intro-seen')){document.documentElement.classList.add('intro-loading');sessionStorage.setItem('mobie-intro-seen','1');}}catch(e){}</script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="site-loader" aria-hidden="true"><span class="loader-name">MOBIE CHOW</span><span class="loader-caption">Experiences · People · Perspectives</span><span class="loader-track"></span></div>
   <button class="hamburger" id="hamburger">
     <span></span>
     <span></span>
@@ -55,7 +59,7 @@
     </div>
   </aside>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="case-detail">
       <div class="case-header">
         <div class="case-number">Case 01</div>
@@ -99,17 +103,17 @@
       </div>
 
       <div class="case-images" style="margin-top: 3rem; display: grid; grid-template-columns: 1fr; gap: 1.5rem;">
-        <img id="wp-1" src="./Case/Wheel Power/wheelpower-1jpg.jpg" style="width: 100%; display: block;">
-        <img src="./Case/Wheel Power/wheelpower-2.jpg" style="width: 100%; display: block;">
+        <img id="wp-1" src="./Case/Wheel Power/wheelpower-1jpg.jpg" style="width: 100%; display: block;" loading="lazy" decoding="async">
+        <img src="./Case/Wheel Power/wheelpower-2.jpg" style="width: 100%; display: block;" loading="lazy" decoding="async">
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
-          <img src="./Case/Wheel Power/wheelpower-3.jpg" style="width: 100%; display: block;">
-          <img src="./Case/Wheel Power/wheelpower-4.jpg" style="width: 100%; display: block;">
+          <img src="./Case/Wheel Power/wheelpower-3.jpg" style="width: 100%; display: block;" loading="lazy" decoding="async">
+          <img src="./Case/Wheel Power/wheelpower-4.jpg" style="width: 100%; display: block;" loading="lazy" decoding="async">
         </div>
-        <img id="wp-5" src="./Case/Wheel Power/wheelpower-5.jpg" style="width: 100%; display: block;">
-        <img id="wp-6" src="./Case/Wheel Power/wheelpower-6.jpg" style="width: 100%; display: block;">
+        <img id="wp-5" src="./Case/Wheel Power/wheelpower-5.jpg" style="width: 100%; display: block;" loading="lazy" decoding="async">
+        <img id="wp-6" src="./Case/Wheel Power/wheelpower-6.jpg" style="width: 100%; display: block;" loading="lazy" decoding="async">
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
-          <img id="wp-7" src="./Case/Wheel Power/wheelpower-7.jpg" style="width: 100%; display: block;">
-          <img src="./Case/Wheel Power/wheelpower-8.jpg" style="width: 100%; display: block;">
+          <img id="wp-7" src="./Case/Wheel Power/wheelpower-7.jpg" style="width: 100%; display: block;" loading="lazy" decoding="async">
+          <img src="./Case/Wheel Power/wheelpower-8.jpg" style="width: 100%; display: block;" loading="lazy" decoding="async">
         </div>
       </div>
 
@@ -132,73 +136,6 @@
     </div>
   </main>
 
-  <script>
-    const hamburger = document.getElementById('hamburger');
-    const sidebar = document.getElementById('sidebar');
-    const projectLinks = document.querySelectorAll('.projects-list a');
-
-    hamburger.addEventListener('click', () => {
-      hamburger.classList.toggle('active');
-      sidebar.classList.toggle('open');
-    });
-
-    projectLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        hamburger.classList.remove('active');
-        sidebar.classList.remove('open');
-      });
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!e.target.closest('aside') && !e.target.closest('.hamburger')) {
-        hamburger.classList.remove('active');
-        sidebar.classList.remove('open');
-      }
-    });
-
-    const backToTopButton = document.getElementById('backToTop');
-    const pageIndex = document.getElementById('pageIndex');
-    const indexItems = document.querySelectorAll('.index-item');
-    const sections = ['section-brief', 'wp-1', 'wp-5', 'wp-6', 'wp-7'];
-    const wrapper = document.getElementById('backToTopWrapper');
-
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 300) {
-        backToTopButton.style.display = 'flex';
-      } else {
-        backToTopButton.style.display = 'none';
-        pageIndex.style.maxHeight = '0';
-        pageIndex.style.opacity = '0';
-        pageIndex.style.padding = '0 1rem';
-      }
-
-      let current = '';
-      sections.forEach(id => {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= 150) current = id;
-      });
-      indexItems.forEach(item => {
-        item.classList.remove('active');
-        if (item.dataset.section === current) item.classList.add('active');
-      });
-    });
-
-    backToTopButton.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    wrapper.addEventListener('mouseenter', () => {
-      pageIndex.style.maxHeight = '300px';
-      pageIndex.style.opacity = '1';
-      pageIndex.style.padding = '0.75rem 1rem';
-    });
-
-    wrapper.addEventListener('mouseleave', () => {
-      pageIndex.style.maxHeight = '0';
-      pageIndex.style.opacity = '0';
-      pageIndex.style.padding = '0 1rem';
-    });
-  </script>
-  <script src="/page-transition.js" defer></script>
+<script src="/page-transition.js" defer></script>
 </body>
 </html>

@@ -18,8 +18,12 @@
   <meta name="twitter:image" content="https://portfolio-mobie-chow.vercel.app/og-image.jpg">
   <title>Mobie Chow — Experience Designer & Facilitator</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/site.css">
+  <script>try{if(!sessionStorage.getItem('mobie-intro-seen')){document.documentElement.classList.add('intro-loading');sessionStorage.setItem('mobie-intro-seen','1');}}catch(e){}</script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="site-loader" aria-hidden="true"><span class="loader-name">MOBIE CHOW</span><span class="loader-caption">Experiences · People · Perspectives</span><span class="loader-track"></span></div>
   <button class="hamburger" id="hamburger">
     <span></span>
     <span></span>
@@ -55,9 +59,9 @@
     </div>
   </aside>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <div class="mobile-header">
-      <img class="mobile-avatar" src="./Case/mobie-avatar.png" alt="Mobie Chow">
+      <img class="mobile-avatar" src="./Case/mobie-avatar.png" alt="Mobie Chow" loading="lazy" decoding="async">
       <span class="mobile-name">MOBIE CHOW</span>
     </div>
     <section class="hero">
@@ -67,7 +71,7 @@
 
     <section class="projects-grid" aria-label="Selected projects">
       <a href="/case-07" class="project-card">
-        <div class="project-image"><img src="./Case/Three-Generations/cover.svg" alt="A Summer Across Three Generations: creating the conditions for shared memories" width="1200" height="900" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+        <div class="project-image"><img src="./Case/Three-Generations/family-conversation.jpg" alt="A Summer Across Three Generations: creating the conditions for shared memories" width="1200" height="900" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy" decoding="async"></div>
         <div class="project-info">
           <div class="project-title">A Summer Across Three Generations</div>
           <div class="project-description">Experience Curation · Exhibition · Digital Interaction</div>
@@ -125,54 +129,6 @@
     <button id="backToTop" class="back-to-top">▲</button>
   </main>
 
-  <script>
-    const hamburger = document.getElementById('hamburger');
-    const sidebar = document.getElementById('sidebar');
-    const projectLinks = document.querySelectorAll('.projects-list a');
-
-    // Hamburger toggle
-    hamburger.addEventListener('click', () => {
-      hamburger.classList.toggle('active');
-      sidebar.classList.toggle('open');
-    });
-
-    // Close menu when clicking on a project link
-    projectLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        hamburger.classList.remove('active');
-        sidebar.classList.remove('open');
-      });
-    });
-
-    // Highlight active project based on current page
-    const currentPath = window.location.pathname;
-    projectLinks.forEach(link => {
-      if (link.getAttribute('href') === currentPath) {
-        link.classList.add('active');
-      }
-    });
-
-    // Close menu when clicking outside
-    document.addEventListener('click', (e) => {
-      if (!e.target.closest('aside') && !e.target.closest('.hamburger')) {
-        hamburger.classList.remove('active');
-        sidebar.classList.remove('open');
-      }
-    });
-
-    // Back to top
-    const backToTopButton = document.getElementById('backToTop');
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 300) {
-        backToTopButton.classList.add('show');
-      } else {
-        backToTopButton.classList.remove('show');
-      }
-    });
-    backToTopButton.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  </script>
-  <script src="/page-transition.js" defer></script>
+<script src="/page-transition.js" defer></script>
 </body>
 </html>
