@@ -1,0 +1,38 @@
+/* Scoped styles for the intergenerational experience case. */
+.generations { --memory-ink:#293b38; --memory-paper:#efede5; }
+.generations .original-title {font-size:1.1rem;color:var(--text2);margin-bottom:1.25rem;}
+.generations .standfirst {font-size:clamp(1.15rem,2vw,1.5rem);line-height:1.6;max-width:45rem;}
+.project-facts {display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:2rem;margin-top:2rem;font-size:.9rem;}
+.project-facts dt {font-weight:600;margin-bottom:.5rem;}
+.project-facts dd {margin:0;color:var(--text2);}
+.project-cover {margin:2rem 0;}
+.project-cover img {width:100%;height:auto;display:block;}
+.chapter-links {display:flex;gap:.75rem 1.5rem;flex-wrap:wrap;padding:1rem 0 2rem;border-bottom:1px solid #ddd;}
+.chapter-links a {font-size:.85rem;color:var(--accent);text-underline-offset:4px;}
+.story-section {padding:3rem 0;border-bottom:1px solid #ddd;scroll-margin-top:2rem;}
+.generations .eyebrow {font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--text2);margin-bottom:1rem;}
+.story-section h2 {font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.2;max-width:45rem;margin-bottom:1.5rem;letter-spacing:-.04em;}
+.story-section h3 {font-size:1.2rem;line-height:1.4;margin-bottom:1rem;}
+.story-section p {max-width:46rem;line-height:1.85;margin-bottom:1.25rem;}
+.insight {padding:2rem;background:var(--memory-paper);margin:2rem 0;color:var(--memory-ink);}
+.insight p:last-child {font-size:1.25rem;line-height:1.6;margin:0;}
+.curation-detail {display:grid;grid-template-columns:3rem minmax(0,1fr);gap:1rem;margin-top:2.5rem;}
+.detail-number {font-family:'Bricolage Grotesque',sans-serif;font-size:1.6rem;color:var(--accent);}
+.generations blockquote {border-left:3px solid var(--accent);padding:1rem 1.5rem;margin:1.5rem 0;background:#fff;}
+.generations blockquote p {font-size:1.1rem;margin-bottom:.75rem;}
+.generations blockquote footer,.source-note,.project-credit {font-size:.8rem;color:var(--text2);line-height:1.7;}
+.generations .learning-note {color:#465a55;}
+.highlight-grid,.learning-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;margin:2rem 0;}
+.experience-link {display:inline-flex;gap:2rem;align-items:center;background:var(--accent);color:white;padding:1rem 1.5rem;text-decoration:none;font-weight:600;}
+.experience-link:hover {background:#003dcc;}
+.experience-link:focus-visible,.chapter-links a:focus-visible {outline:3px solid #293b38;outline-offset:4px;}
+.project-credit {padding-top:2rem;}
+.project-credit p {margin-bottom:.75rem;}
+@media(max-width:768px){
+.project-facts,.highlight-grid,.learning-grid {grid-template-columns:1fr;gap:1.5rem;}
+.curation-detail {grid-template-columns:1fr;gap:.5rem;}
+.story-section {padding:2rem 0;}
+.insight {padding:1.5rem;}
+.generations blockquote {padding:1rem;}
+.generations .case-title {font-size:clamp(1.6rem,7vw,2.5rem);}
+}
