@@ -103,7 +103,7 @@ body.page-leaving main {
 }
 
 /* Sidebar Navigation */
-aside {
+#sidebar {
   position: fixed;
   left: 0;
   top: 0;
@@ -118,7 +118,7 @@ aside {
   z-index: 1000;
 }
 
-aside .logo {
+#sidebar .logo {
   font-family: 'Bricolage Grotesque', sans-serif;
   font-size: 1.5rem;
   font-weight: 800;
@@ -128,7 +128,7 @@ aside .logo {
   display: block;
 }
 
-aside nav {
+#sidebar nav {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -177,7 +177,7 @@ aside nav {
   font-size: 1.05rem;
 }
 
-aside nav a {
+#sidebar nav a {
   color: var(--text2);
   text-decoration: none;
   font-size: 0.9375rem;
@@ -188,8 +188,8 @@ aside nav a {
   border-radius: 4px;
 }
 
-aside nav a:hover,
-aside nav a.active {
+#sidebar nav a:hover,
+#sidebar nav a.active {
   color: var(--accent);
   background: rgba(0, 82, 255, 0.08);
   margin-left: -0.75rem;
@@ -710,7 +710,7 @@ main {
 
 /* Mobile Responsive */
 @media (max-width: 1024px) {
-  aside {
+  #sidebar {
     width: 240px;
     padding: 2rem 1.5rem;
   }
@@ -735,7 +735,7 @@ main {
     display: block;
   }
 
-  aside {
+  #sidebar {
     position: fixed;
     top: 0;
     left: -280px;
@@ -748,7 +748,7 @@ main {
     z-index: 999;
   }
 
-  aside.open {
+  #sidebar.open {
     left: 0;
   }
 
@@ -801,7 +801,7 @@ main {
     padding-bottom: 1.5rem;
   }
 
-  aside img {
+  #sidebar img {
     width: 72px !important;
     height: 72px !important;
   }
