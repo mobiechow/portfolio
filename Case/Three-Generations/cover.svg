@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+<title id="title">A Summer Across Three Generations</title><desc id="desc">An editorial cover with three overlapping circles representing a shared space across generations.</desc>
+<rect width="1200" height="900" fill="#eeeae0"/>
+<circle cx="700" cy="330" r="255" fill="#9da9a0"/><circle cx="918" cy="485" r="255" fill="#d7ac88" fill-opacity=".88"/><circle cx="688" cy="638" r="255" fill="#b9b4ce" fill-opacity=".82"/>
+<g fill="#293b38" font-family="Arial, sans-serif"><text x="72" y="95" font-size="18" letter-spacing="4">EXPERIENCE CURATION / HONG KONG / 2026</text>
+<text x="72" y="250" font-size="80" font-weight="700"><tspan x="72">A SUMMER</tspan><tspan x="72" dy="91">ACROSS THREE</tspan><tspan x="72" dy="91">GENERATIONS</tspan></text>
+<text x="76" y="572" font-size="28"><tspan x="76">Creating the conditions</tspan><tspan x="76" dy="40">for shared memories.</tspan></text>
+<path d="M76 765H1124" stroke="#293b38" stroke-opacity=".35"/><text x="76" y="813" font-size="18" letter-spacing="2">PROGRAMME / STORYTELLING / EXHIBITION / INTERACTION</text></g></svg>

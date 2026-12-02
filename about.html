@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Meet Mobie Chow, a Hong Kong brand designer creating clear, practical materials for NGOs and social enterprises.">
-  <meta property="og:title" content="About Mobie Chow — Brand Designer for NGOs & Social Enterprises">
-  <meta property="og:description" content="Meet Mobie Chow, a Hong Kong brand designer creating clear, practical materials for NGOs and social enterprises.">
+  <meta name="description" content="Meet Mobie Chow, a Hong Kong experience designer and facilitator working across cultural exchange, participatory programmes and interactive experiences.">
+  <meta property="og:title" content="About Mobie Chow — Experience Designer & Facilitator">
+  <meta property="og:description" content="Meet Mobie Chow, a Hong Kong experience designer and facilitator working across cultural exchange, participatory programmes and interactive experiences.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://portfolio-mobie-chow.vercel.app/about">
   <meta property="og:image" content="https://portfolio-mobie-chow.vercel.app/og-image.jpg">
@@ -13,13 +13,17 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Mobie Chow portfolio preview">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="About Mobie Chow — Brand Designer for NGOs & Social Enterprises">
-  <meta name="twitter:description" content="Meet Mobie Chow, a Hong Kong brand designer creating clear, practical materials for NGOs and social enterprises.">
+  <meta name="twitter:title" content="About Mobie Chow — Experience Designer & Facilitator">
+  <meta name="twitter:description" content="Meet Mobie Chow, a Hong Kong experience designer and facilitator working across cultural exchange, participatory programmes and interactive experiences.">
   <meta name="twitter:image" content="https://portfolio-mobie-chow.vercel.app/og-image.jpg">
   <title>About — Mobie Chow</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/site.css">
+  <script>try{if(!sessionStorage.getItem('mobie-intro-seen')){document.documentElement.classList.add('intro-loading');sessionStorage.setItem('mobie-intro-seen','1');}}catch(e){}</script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="site-loader" aria-hidden="true"><span class="loader-name">MOBIE CHOW</span><span class="loader-caption">Experiences · People · Perspectives</span><span class="loader-track"></span></div>
   <button class="hamburger" id="hamburger">
     <span></span>
     <span></span>
@@ -36,6 +40,7 @@
     <div style="border-bottom: 1px solid #e0e0e0; margin: 0.75rem 0;"></div>
     <div class="projects-label">Projects</div>
     <div class="projects-list">
+      <a href="/case-07">A Summer Across Three Generations</a>
       <a href="/case-02">A Classroom Without Age</a>
       <a href="/case-04">InnoPort</a>
       <a href="/case-06">Minds-preneur</a>
@@ -54,27 +59,24 @@
     </div>
   </aside>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="about-section">
       <h2>About Me</h2>
 
       <div style="width: 200px; height: 200px; margin: 2rem 0; background-image: url('./Case/mobie-avatar.png'); background-position: center; background-size: contain; background-repeat: no-repeat;"></div>
 
-      <p>Hi there! I'm Mobie Chow — a brand designer who's spent years working inside NGOs, based in Hong Kong.</p>
-
-      <p>I started in branding design, working with social enterprises and NGOs from early on. Over time, I moved deeper into that world — managing volunteer programmes, facilitating cross-cultural workcamps, leading community projects. I didn't just design for these organisations. I worked inside them.</p>
-
-      <p>NGOs operate differently. Budgets are tighter. Stakeholders are more diverse. The materials you make will be used by volunteers who weren't in the briefing. I know this because I've been on both sides of the table — as the designer, and as the person running the programme.</p>
-
-      <p>If you're working on something that matters, let's figure it out together.</p>
-
+      <p>I'm Mobie Chow, an experience designer and facilitator based in Hong Kong. I create opportunities for people to connect, explore unfamiliar perspectives and learn through shared experiences.</p>
+      <p>My work has taken me from community programmes and intergenerational activities to international volunteer workcamps. I'm interested in translating different people's experiences and perspectives into something others can understand, participate in and reflect on.</p>
+      <p>I pay attention to the details that shape participation: what makes it easier to join, how a question opens a conversation, when people need a different pace, and what helps an experience stay with them afterwards.</p>
+      <p>My background in design and communications supports that work through storytelling, exhibitions and digital interactions. Alongside this, I'm developing work in process improvement, AI-assisted tools and business development—finding practical ways to support better experiences and sustainable projects.</p>
+      <p>If you're creating a programme, cultural exchange or participatory experience, I'd love to explore it with you.</p>
       <div class="services">
-        <div class="services-label">Services</div>
+        <div class="services-label">Ways we can work together</div>
         <div class="services-list">
-          <div class="service-item">Brand Identity & Visual Systems</div>
-          <div class="service-item">Programme & Campaign Collateral</div>
-          <div class="service-item">Website Design for Social Sector</div>
-          <div class="service-item">Exhibition & Event Design</div>
+          <div class="service-item">Experience Design &amp; Curation</div>
+          <div class="service-item">Cross-cultural Facilitation</div>
+          <div class="service-item">Participatory Workshops &amp; Reflection</div>
+          <div class="service-item">Exhibitions &amp; Digital Interaction</div>
         </div>
       </div>
 
@@ -99,37 +101,8 @@
     </section>
   </main>
 
-  <script>
-    const hamburger = document.getElementById('hamburger');
-    const sidebar = document.getElementById('sidebar');
-    const projectLinks = document.querySelectorAll('.projects-list a');
-
-    hamburger.addEventListener('click', () => {
-      hamburger.classList.toggle('active');
-      sidebar.classList.toggle('open');
-    });
-
-    projectLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        hamburger.classList.remove('active');
-        sidebar.classList.remove('open');
-      });
-    });
-
-    const currentPath = window.location.pathname;
-    projectLinks.forEach(link => {
-      if (link.getAttribute('href') === currentPath) {
-        link.classList.add('active');
-      }
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!e.target.closest('aside') && !e.target.closest('.hamburger')) {
-        hamburger.classList.remove('active');
-        sidebar.classList.remove('open');
-      }
-    });
-  </script>
-  <script src="/page-transition.js" defer></script>
+<script src="/site-data.js" defer></script>
+<script src="/site.js" defer></script>
+<script src="/page-transition.js" defer></script>
 </body>
 </html>

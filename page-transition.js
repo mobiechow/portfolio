@@ -1,37 +1,16 @@
 (() => {
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const showPage = () => {
-    document.body.classList.remove('page-leaving');
-    document.body.classList.add('page-ready');
-  };
-
-  const shouldTransition = (link) => {
-    if (!link || reduceMotion) return false;
-    if (link.target && link.target !== '_self') return false;
-    if (link.hasAttribute('download')) return false;
-
-    const url = new URL(link.href, window.location.href);
-    if (url.origin !== window.location.origin) return false;
-    if (url.pathname === window.location.pathname && url.hash) return false;
-
-    return true;
-  };
-
-  showPage();
-  window.addEventListener('pageshow', showPage);
-
-  document.addEventListener('click', (event) => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reset = () => { document.body.classList.remove('page-leaving'); document.body.classList.add('page-ready'); };
+  addEventListener('pageshow', reset);
+  let navigating = false;
+  document.addEventListener('click', event => {
     const link = event.target.closest('a[href]');
-    if (!shouldTransition(link) || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
-      return;
-    }
-
-    event.preventDefault();
+    if (!link || reduced || navigating || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+    const url = new URL(link.href, location.href);
+    if (url.origin !== location.origin || !/^https?:$/.test(url.protocol) || (url.pathname === location.pathname && url.search === location.search)) return;
+    event.preventDefault(); navigating = true;
     document.body.classList.add('page-leaving');
-
-    window.setTimeout(() => {
-      window.location.href = link.href;
-    }, 320);
+    setTimeout(() => location.assign(url.href), 130);
+    setTimeout(() => { navigating = false; reset(); }, 1800);
   });
 })();
