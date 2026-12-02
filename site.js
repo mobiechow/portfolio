@@ -26,7 +26,7 @@
   const grid = document.querySelector('.projects-grid');
   if (grid && projects.length) {
     const buildCard = project => {
-      const a = document.createElement('a'); a.href = project.url; a.className = 'project-card'; a.dataset.category = project.category;
+      const a = document.createElement('a'); a.href = project.url; a.className = 'project-card' + (project.featured ? ' featured-project' : '');
       const visual = document.createElement('div'); visual.className = 'project-image';
       const img = document.createElement('img'); img.src = project.image; img.alt = project.alt; img.width = 1200; img.height = 900; img.loading = project.featured ? 'eager' : 'lazy'; img.decoding = 'async';
       if (project.featured) img.fetchPriority = 'high';
@@ -38,29 +38,9 @@
       info.append(category, title, description); a.append(visual, info); return a;
     };
     grid.replaceChildren(...projects.map(buildCard));
-    const filters = document.createElement('div'); filters.className = 'project-filters'; filters.setAttribute('role', 'group'); filters.setAttribute('aria-label', 'Filter projects');
-    const count = document.createElement('p'); count.className = 'filter-count'; count.setAttribute('role', 'status');
-    const labels = [['all', 'All work'], ['experience', 'Experiences'], ['digital', 'Digital'], ['identity', 'Identity & communication']];
-    labels.forEach(([key, label]) => {
-      const button = document.createElement('button'); button.type = 'button'; button.textContent = label; button.setAttribute('aria-pressed', String(key === 'all'));
-      button.addEventListener('click', () => {
-        filters.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-        let visible = 0; grid.querySelectorAll('.project-card').forEach(card => { card.hidden = key !== 'all' && card.dataset.category !== key; if (!card.hidden) visible++; });
-        count.textContent = `${visible} ${visible === 1 ? 'project' : 'projects'}`;
-      }); filters.append(button);
-    });
-    grid.before(filters, count); count.textContent = `${projects.length} projects`;
+
   }
   const top = document.getElementById('backToTop');
-  const oldIndex = document.getElementById('pageIndex');
-  const oldWrapper = document.getElementById('backToTopWrapper');
-  if (oldIndex && oldWrapper) {
-    const showIndex = () => { oldIndex.style.maxHeight = '500px'; oldIndex.style.opacity = '1'; oldIndex.style.padding = '.75rem 1rem'; };
-    const hideIndex = () => { oldIndex.style.maxHeight = '0'; oldIndex.style.opacity = '0'; oldIndex.style.padding = '0 1rem'; };
-    oldWrapper.addEventListener('mouseenter', showIndex); oldWrapper.addEventListener('mouseleave', hideIndex);
-    oldWrapper.addEventListener('focusin', showIndex); oldWrapper.addEventListener('focusout', event => { if (!oldWrapper.contains(event.relatedTarget)) hideIndex(); });
-    hideIndex();
-  }
   top?.setAttribute('aria-label', 'Back to top');
   top?.addEventListener('click', () => window.scrollTo({top: 0, behavior: reduced ? 'instant' : 'smooth'}));
   const progress = document.createElement('div'); progress.className = 'reading-progress'; progress.setAttribute('aria-hidden', 'true');
@@ -76,7 +56,7 @@
   }
   const images = document.querySelectorAll('[data-gallery]');
   if (images.length && 'HTMLDialogElement' in window) {
-    const dialog = document.createElement('dialog'); dialog.className = 'photo-dialog'; dialog.setAttribute('aria-label', 'Enlarged project photograph');
+    const dialog = document.createElement('dialog'); dialog.className = 'photo-dialog'; dialog.setAttribute('aria-label', 'Enlarged project image');
     const close = document.createElement('button'); close.className = 'photo-close'; close.type = 'button'; close.textContent = 'Close ×';
     const photo = document.createElement('img'); const caption = document.createElement('p'); dialog.append(close, photo, caption); document.body.append(dialog);
     let opener;
