@@ -83,3 +83,5 @@ a:focus-visible,button:focus-visible,summary:focus-visible {outline:3px solid #0
 }
 .portfolio-case .work-gallery img{aspect-ratio:4/3;object-fit:contain;background:#fff;}
 .portfolio-case .case-hero-media img{aspect-ratio:16/10;object-fit:contain;background:#fff;}
+/* Keep campaign figures inside their card on compact phones. */
+@media(max-width:480px){.case-results{grid-template-columns:minmax(0,1fr);}.case-results .source-note{grid-column:auto;}}
